@@ -1,442 +1,223 @@
-<!doctype html>
-<html class="no-js" lang="en">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diogo Valverde</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0a0a'/><rect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%238b1a1a' stroke-width='3'/><text x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='%23f2f2f2'>DV</text><circle cx='50' cy='14' r='3' fill='%23c24141'/></svg>">
+<meta name="description" content="Diogo Valverde. Network security and telecommunications. MSc student at the University of Porto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--row:rgba(20,20,20,.88);--row2:rgba(30,18,18,.92);--line:#262626;--ink:#f2f2f2;--muted:#9a9a9a;--dim:#6b6b6b;--red:#8b1a1a;--red2:#c24141;--redline:#5a1414}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
+p{margin:0}
 
-    <head>
-        <!-- meta data -->
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 15% 0%,rgba(139,26,26,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 90% 100%,rgba(90,20,60,.10),transparent 70%)}
+.page{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);max-width:1440px;margin:0 auto;padding:0 clamp(16px,5vw,80px)}
+header{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,9vh,96px) 0 48px}
+h1{font-size:clamp(48px,6vw,84px);line-height:1;min-height:2em}
+.caret{display:inline-block;width:3px;height:.85em;margin-left:6px;background:var(--red2);vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.role{color:var(--red2);font-size:18px;margin-top:14px}
+.about{color:#cfcfcf;max-width:44ch;margin-top:24px}
+.toc{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:4px}
+.toc a{display:inline-flex;align-items:center;gap:12px;padding:6px 0;color:var(--dim);font-size:15px}
+.toc a::before{content:"";width:28px;height:1px;background:var(--line);transition:width .2s,background .2s}
+.toc a:hover{color:var(--ink)}
+.toc a:hover::before{width:56px;background:var(--red2)}
+.toc a.on{color:var(--ink);font-weight:500}
+.toc a.on::before{width:64px;background:var(--red2);height:2px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--row);font-size:15px}
+.links a:hover{border-color:var(--red);background:var(--row2)}
+.links a.ico{width:40px;padding:0;justify-content:center}
+.links a.ico svg{width:18px;height:18px;fill:var(--ink)}
+.links a.ico:hover svg{fill:var(--red2)}
+.links a.cv{background:var(--red);border-color:var(--red);color:#fff}
+.links a.cv:hover{background:#a52020;border-color:#a52020}
+@keyframes in{from{opacity:0;filter:blur(10px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
 
-        <!--font-family-->
-		<link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+.content{padding:clamp(56px,9vh,96px) 0 64px}
+section{margin-bottom:72px;scroll-margin-top:40px}
+h2{display:flex;align-items:center;gap:14px;font-size:26px;margin-bottom:20px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--redline),transparent)}
 
-		<link href="https://fonts.googleapis.com/css?family=Rufina:400,700" rel="stylesheet">
-        
-        <!-- title of site -->
-        <title>Automotive Application</title>
+.list{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.list>li{display:grid}
+.item{backdrop-filter:blur(2px);display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px;background:var(--row);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,background .2s}
+a.item:hover{background:var(--row2);border-color:var(--red)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.item h3{font-size:18px;line-height:1.3}
+.item p{color:var(--muted);font-size:15px;line-height:1.5}
+.item .tags{color:var(--dim);font-size:14px;margin-top:auto;padding-top:4px}
+.side{flex:none;color:var(--red2);font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.item svg{width:16px;height:16px;stroke:var(--red2);fill:none;stroke-width:2;transition:transform .2s}
+a.item:hover svg{transform:translate(2px,-2px)}
 
-        <!-- For favicon png -->
-		<link rel="shortcut icon" type="image/icon" href="assets/logo/favicon.png"/>
-       
-        <!--font-awesome.min.css-->
-        <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.skills div{padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--row)}
+.skills div:last-child{grid-column:1/-1}
+.skills dt{color:var(--red2);font-size:14px;margin-bottom:4px}
+.skills dd{margin:0;color:#cfcfcf;font-size:15px}
 
-        <!--linear icon css-->
-		<link rel="stylesheet" href="assets/css/linearicons.css">
+.mail{font-family:'Fraunces',Georgia,serif;font-size:clamp(22px,3vw,32px);overflow-wrap:anywhere;border-bottom:1px solid var(--red)}
+.mail:hover{color:var(--red2)}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 
-        <!--flaticon.css-->
-		<link rel="stylesheet" href="assets/css/flaticon.css">
+@media (max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .page{grid-template-columns:minmax(0,1fr);gap:0}
+  header{position:static;height:auto;padding-bottom:0}
+  .toc{display:none}
+  .links{margin-top:28px}
+  .content{padding-top:56px}
+}
+@media (max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.caret{display:none}*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="page">
+  <header>
+    <div>
+      <h1 aria-label="Diogo Valverde"><span id="tw" aria-hidden="true">Diogo Valverde</span><span class="caret" aria-hidden="true"></span></h1>
+      <p class="role">Network security and telecommunications</p>
+      <p class="about">Master's student in Network and Information Systems Engineering at the University of Porto. I'm interested in how systems communicate, and in keeping that communication fast, reliable and secure.</p>
+      <ul class="toc">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <nav class="links" aria-label="Links">
+      <a class="ico" href="https://github.com/Valverde34" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a class="ico" href="https://www.linkedin.com/in/diogo-valverde/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a class="cv" href="DiogoValverde_CV.pdf" download="DiogoValverde_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    </nav>
+  </header>
 
-		<!--animate.css-->
-        <link rel="stylesheet" href="assets/css/animate.css">
+  <main class="content">
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul class="list grid2" id="plist"></ul>
+    </section>
 
-        <!--owl.carousel.css-->
-        <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
-		<link rel="stylesheet" href="assets/css/owl.theme.default.min.css">
-		
-        <!--bootstrap.min.css-->
-        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-		
-		<!-- bootsnav -->
-		<link rel="stylesheet" href="assets/css/bootsnav.css" >	
-        
-        <!--style.css-->
-        <link rel="stylesheet" href="assets/css/style.css">
-        
-        <!--responsive.css-->
-        <link rel="stylesheet" href="assets/css/responsive.css">
-        
-        <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-		
-        <!--[if lt IE 9]>
-			<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-			<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-        <![endif]-->
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="list grid2">
+        <li><div class="item"><div class="top"><h3>MSc Network and Information Systems Engineering</h3><span class="side">2025 to 2027</span></div><p>University of Porto</p></div></li>
+        <li><div class="item"><div class="top"><h3>BSc Computer and Informatics Engineering</h3><span class="side">2022 to 2025</span></div><p>University of Aveiro</p></div></li>
+      </ul>
+    </section>
 
-    </head>
-	
-	<body>
-	
-		<!--welcome-hero start -->
-		<section id="home" class="welcome-hero">
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Networking</dt><dd>TCP/IP, routing and switching, VLANs, DNS, DHCP, Wireshark, MQTT</dd></div>
+        <div><dt>Security</dt><dd>Firewalls, VPNs, PKI, OpenSSL, IDS/IPS, log analysis</dd></div>
+        <div><dt>Systems and cloud</dt><dd>Linux, Bash, Docker, Git, GCP, Azure</dd></div>
+        <div><dt>Programming</dt><dd>Python, C, C++, Java, Kotlin, SQL, MATLAB</dd></div>
+        <div><dt>Languages</dt><dd>Portuguese (native), English (C2)</dd></div>
+      </dl>
+    </section>
 
-			<!-- top-area Start -->
-			<div class="top-area">
-				<div class="header-area">
-					<!-- Start Navigation -->
-				    <nav class="navbar navbar-default bootsnav  navbar-sticky navbar-scrollspy"  data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+    <section id="contact">
+      <h2>Contact</h2>
+      <a class="mail" href="mailto:diogo.valverde34@gmail.com">diogo.valverde34@gmail.com</a>
+    </section>
 
-				        <div class="container">
+    <footer>© 2026 Diogo Valverde</footer>
+  </main>
+</div>
 
-				            <!-- Start Header Navigation -->
-				            <div class="navbar-header">
-				                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
-				                    <i class="fa fa-bars"></i>
-				                </button>
-				                <a class="navbar-brand" href="index.html">automotive app<span></span></a>
-
-				            </div><!--/.navbar-header-->
-				            <!-- End Header Navigation -->
-
-				            <!-- Collect the nav links, forms, and other content for toggling -->
-				            <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
-				                <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
-				                    <li class=" scroll active"><a href="#home">home</a></li>
-				                    <li class="scroll"><a href="#service">Funcionalidades</a></li>
-				                    <li class="scroll"><a href="#clients-say">Equipa</a></li>
-				                </ul><!--/.nav -->
-				            </div><!-- /.navbar-collapse -->
-				        </div><!--/.container-->
-				    </nav><!--/nav-->
-				    <!-- End Navigation -->
-				</div><!--/.header-area-->
-			    <div class="clearfix"></div>
-
-			</div><!-- /.top-area-->
-			<!-- top-area End -->
-
-			<div class="container">
-				<div class="welcome-hero-txt">
-					<h2>Automotive Application</h2>
-					<p>
-						Desenvolvido em colaboração com o Instituto de Telecomunicações de Aveiro (ITAv), este projeto utiliza uma rede de equipamentos instalados ao longo da rodoviária A25, incluindo radares, câmaras, estações meteorológicas e outros sensores. Estes dispositivos geram dados que podem ser aplicados para desenvolver novos casos de uso automotivo e melhorar a segurança e a experiência dos condutores. A aplicação proposta analisa esses dados em tempo real, possibilitando alertas para situações de emergência, como condições climáticas adversas, acidentes ou filas de trânsito.
-					</p>
-				</div>
-			</div>
-
-		</section><!--/.welcome-hero-->
-		<!--welcome-hero end -->
-
-		<!--service start -->
-		<section id="service" class="service">
-			<div class="container">
-				<div class="service-content">
-					<div class="row">
-						<div class="col-md-4 col-sm-6">
-							<div class="single-service-item">
-								<div class="single-service-icon">
-									<i class="flaticon-car-repair"></i>
-								</div>
-								<h2><a href="#">Coordenação automática de manobras</a></h2>
-								<p>
-									Com esta funcionalidade, veículos próximos podem coordenar manobras de forma automática e segura. Isso inclui mudanças de via e aproximação em situações de tráfego intenso, promovendo um fluxo de trânsito mais seguro e eficiente.
-								</p>
-							</div>
-						</div>
-						<div class="col-md-4 col-sm-6">
-							<div class="single-service-item">
-								<div class="single-service-icon">
-									<i class="flaticon-car"></i>
-								</div>
-								<h2><a href="#">Monitorização contínua do tráfego </h2>
-								<p>
-									Veja o estado do transito em tempo real ao longo da A25, incluindo congestionamentos, acidentes e fluxo de veículos. A monitorização ajuda  os motoristas a planearem melhor as suas rotas, evitando áreas congestionadas.
-								</p>
-							</div>
-						</div>
-						<div class="col-md-4 col-sm-6">
-							<div class="single-service-item">
-								<div class="single-service-icon">
-									<i class="flaticon-car-1"></i>
-								</div>
-								<h2><a href="#">Alertas em tempo real</a></h2>
-								<p>
-									Receba notificações imediatas sobre eventos críticos, como mudanças climáticas severas, acidentes e obstruções. Estes alertas visam a segurança do motorista, permitindo decisões rápidas para evitar perigos na estrada.
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="container">
-					<div class="service-content">
-						<div class="row">
-							<div class="col-md-4 col-sm-6">
-								<div class="single-service-item">
-									<div class="single-service-icon">
-										<i class="flaticon-car"></i>
-									</div>
-									<h2><a href="#">Análise preditiva de condições</h2>
-									<p>
-										Através de sensores e dados históricos, a aplicação antecipa condições adversas de estrada e meteorológicas, permitindo que os condutores se preparem para eventuais perigos antes mesmo de os encontrarem.
-									</p>
-								</div>
-							</div>
-							<div class="col-md-4 col-sm-6">
-								<div class="single-service-item">
-									<div class="single-service-icon">
-										<i class="flaticon-car-1"></i>
-									</div>
-									<h2><a href="#">Integração com Android Auto & Apple Carplay</a></h2>
-									<p>
-										A aplicação é compatível com sistemas modernos, permitindo que os condutores acedam a informações diretamente pelo painel do veículo de forma intuitiva e sem distrações.
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
-			</div><!--/.container-->
-
-		</section><!--/.service-->
-		<!--service end-->
-
-
-
-		<!-- clients-say strat -->
-		<section id="clients-say"  class="clients-say">
-			<div class="container">
-				<div class="section-header">
-					<h2>Equipa</h2>
-				</div><!--/.section-header-->
-				<div class="row">
-					<div class="owl-carousel testimonial-carousel">
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											joaop1@ua.pt
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">João</a></h2>
-										<h4>Pinto</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											diogo.valverde@ua.pt 
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">Diogo</a></h2>
-										<h4>Valverde</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											 diogo.coutinho@ua.pt
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">Diogo</a></h2>
-										<h4>Coutinho</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											rafael.neves.direito@ua.pt
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">Rafael Direito</a></h2>
-										<h4>Orientador</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											dgomes@ua.pt
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">Diogo Gomes</a></h2>
-										<h4>Orientador</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											inesfm@ua.pt
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">Inês</a></h2>
-										<h4>Moreira</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											mariano.pedro@ua.pt
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">Pedro</a></h2>
-										<h4>Mariano</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-						<div class="col-sm-3 col-xs-12">
-							<div class="single-testimonial-box">
-								<div class="testimonial-description">
-									<div class="testimonial-info">
-									</div><!--/.testimonial-info-->
-									<div class="testimonial-comment">
-										<p>
-											antonio.caetano@ua.pt
-										</p>
-									</div><!--/.testimonial-comment-->
-									<div class="testimonial-person">
-										<h2><a href="#">António</a></h2>
-										<h4>Caetano</h4>
-									</div><!--/.testimonial-person-->
-								</div><!--/.testimonial-description-->
-							</div><!--/.single-testimonial-box-->
-						</div><!--/.col-->
-					</div><!--/.testimonial-carousel-->
-				</div><!--/.row-->
-			</div><!--/.container-->
-
-		</section><!--/.clients-say-->	
-		<!-- clients-say end -->
-
-		<!--brand strat -->
-		<section id="brand"  class="brand">
-			<div class="container">
-				<div class="brand-area">
-					<div class="owl-carousel owl-theme brand-item">
-						<div class="item">
-							<a href="#">
-								<img src="assets/images/brand/br1.png" alt="brand-image" />
-							</a>
-						</div><!--/.item-->
-						<div class="item">
-							<a href="#">
-								<img src="assets/images/brand/br2.png" alt="brand-image" />
-							</a>
-						</div><!--/.item-->
-					</div><!--/.owl-carousel-->
-				</div><!--/.clients-area-->
-
-			</div><!--/.container-->
-
-		</section><!--/brand-->	
-		<!--brand end -->
-
-		<!--blog start -->
-		<section id="blog" class="blog"></section><!--/.blog-->
-		<!--blog end -->
-
-		<!--contact start-->
-		<footer id="contact"  class="contact">
-			<div class="container">
-				<div class="footer-top">
-					<div class="row">
-						<div class="col-md-3 col-sm-6">
-							<div class="single-footer-widget">
-								<div class="footer-logo">
-									<a href="index.html">Automotive <br>Application</a>
-								</div>
-							</div>
-						</div>
-						<div class="col-md-2 col-sm-6">
-							<div class="single-footer-widget">
-								<h2>Equipa</h2>
-								<ul>
-									<li>João Pinto<br></li>
-									<li>Pedro Mariano<br></li>
-									<li>Diogo Valverde <br></li>
-									<li>António Caetano<br></li>
-									<li>Inês Felício<br></li>
-									<li>Diogo Coutinho</li>
-								</ul>
-							</div>
-						</div>
-						<div class="col-md-3 col-xs-12">
-							<div class="single-footer-widget">
-								<h2>Orientadores</h2>
-								<div class="row">
-									<div class="col-md-7 col-xs-6">
-										<ul>
-											<li>Rafael Direito</li>
-											<li>Diogo Gomes</li>
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				</div><!--/.footer-copyright-->
-			</div><!--/.container-->
-
-			<div id="scroll-Top">
-				<div class="return-to-top">
-					<i class="fa fa-angle-up " id="scroll-top" data-toggle="tooltip" data-placement="top" title="" data-original-title="Back to Top" aria-hidden="true"></i>
-				</div>
-				
-			</div><!--/.scroll-Top-->
-			
-        </footer><!--/.contact-->
-		<!--contact end-->
-
-
-		
-		<!-- Include all js compiled plugins (below), or include individual files as needed -->
-
-		<script src="assets/js/jquery.js"></script>
-        
-        <!--modernizr.min.js-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
-		
-		<!--bootstrap.min.js-->
-        <script src="assets/js/bootstrap.min.js"></script>
-		
-		<!-- bootsnav js -->
-		<script src="assets/js/bootsnav.js"></script>
-
-		<!--owl.carousel.js-->
-        <script src="assets/js/owl.carousel.min.js"></script>
-
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-
-        <!--Custom JS-->
-        <script src="assets/js/custom.js"></script>
-        
-    </body>
-	
+<script>
+{
+const P=[
+  ['Temporal Trust Graphs for Intrusion Detection','Master\'s thesis: how APT detectors cope when audit logs are incomplete.','Provenance graphs, DARPA OpTC','Ongoing'],
+  ['Real-time road alerts for the A25','Bachelor\'s project: Android Automotive app fed by roadside radars and weather stations.','Android, FastAPI, MQTT, Firebase','2025'],
+  ['Telemetry Cloud','Containerised IoT telemetry pipeline with TLS-only MQTT, CI/CD and Azure deployment.','Docker, Terraform, Azure, PostgreSQL','2026','Telemetry_Cloud_Proj'],
+  ['HoneyNet IDS','Cowrie honeypot that turns captured attacks into Snort rules automatically.','Python, Snort, Cowrie, Streamlit','2025','SR_Proj'],
+  ['Exercise rep counter','Real-time pose estimation that counts reps and flags bad form.','Python, computer vision','2026','VC_proj'],
+  ['S&P 500 correlation network','Network science study of stock correlations, communities and sectors.','Python, NetworkX, Gephi','2026','CR_Proj'],
+  ['Pediatric cardiac disease prediction','Machine learning pipeline on a real clinical dataset.','Python, scikit-learn','2025','FDS_Proj'],
+  ['Fake news detection','Text classifier built on Naive Bayes, Bloom filters and MinHash.','MATLAB','2024','MPEI_Project']
+];
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+document.getElementById('plist').innerHTML=P.map(([t,d,tags,y,repo])=>{
+  const inner=`<div class="top"><h3>${t}</h3><span class="side">${y}${repo?arrow:''}</span></div><p>${d}</p><p class="tags">${tags}</p>`;
+  return `<li>${repo?`<a class="item" href="https://github.com/Valverde34/${repo}">${inner}</a>`:`<div class="item">${inner}</div>`}</li>`;
+}).join('');
+/* starfield */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stars=[],W=0,H=0,dpr=1,shoot=null,next=performance.now()+4000;
+const build=()=>{
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(W*H/1700);
+  stars=Array.from({length:n},()=>{const big=Math.random()<.06;return{x:Math.random()*W,y:Math.random()*H,r:big?1+Math.random()*.9:.3+Math.random()*.7,a:.25+Math.random()*.6,p:Math.random()*6.28,s:.4+Math.random()*1.6,red:Math.random()<.08}});
+};
+const frame=t=>{
+  cx.clearRect(0,0,W,H);
+  for(const st of stars){
+    const a=still?st.a:st.a*(.55+.45*Math.sin(t/1000*st.s+st.p));
+    cx.globalAlpha=a;cx.fillStyle=st.red?'#e07a7a':'#ffffff';
+    cx.beginPath();cx.arc(st.x,st.y,st.r,0,6.283);cx.fill();
+    if(st.r>1.3){cx.globalAlpha=a*.15;cx.beginPath();cx.arc(st.x,st.y,st.r*3,0,6.283);cx.fill()}
+  }
+  if(!still){
+    if(!shoot&&t>next){shoot={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0};next=t+6000+Math.random()*9000}
+    if(shoot){
+      shoot.l+=14;const len=Math.min(shoot.l,140),dx=-shoot.l*.9,dy=shoot.l*.45;
+      const x=shoot.x+dx,y=shoot.y+dy,g=cx.createLinearGradient(x,y,x+len*.9,y-len*.45);
+      g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');
+      cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+len*.9,y-len*.45);cx.stroke();
+      if(shoot.l>520)shoot=null;
+    }
+    requestAnimationFrame(frame);
+  }
+  cx.globalAlpha=1;
+};
+build();addEventListener('resize',()=>{build();if(still)frame(0)});
+still?frame(0):requestAnimationFrame(frame);
+const tw=document.getElementById('tw');
+const words=['Diogo Valverde','Network security','Intrusion detection','Based in Porto'];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let w=0,i=words[0].length,del=true;
+  const tick=()=>{
+    const word=words[w];
+    if(del){i--;tw.textContent=word.slice(0,i);if(i===0){del=false;w=(w+1)%words.length;return setTimeout(tick,350)}return setTimeout(tick,45)}
+    i++;tw.textContent=words[w].slice(0,i);
+    if(i===words[w].length){del=true;return setTimeout(tick,w===0?3500:1800)}
+    setTimeout(tick,70+Math.random()*50);
+  };
+  setTimeout(tick,3000);
+}
+const links=[...document.querySelectorAll('.toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=()=>{
+  const y=window.innerHeight*0.35;
+  let cur=secs[0];
+  for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));
+};
+window.addEventListener('scroll',spy,{passive:true});
+window.addEventListener('resize',spy);
+spy();
+}
+</script>
+</body>
 </html>
