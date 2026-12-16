@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diogo Valverde</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0a0a'/><rect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%238b1a1a' stroke-width='3'/><text x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='%23f2f2f2'>DV</text><circle cx='50' cy='14' r='3' fill='%23c24141'/></svg>">
-<meta name="description" content="Diogo Valverde. Network security and telecommunications. MSc student at the University of Porto.">
+<meta name="description" content="Diogo Valverde. Network security and intrusion detection. MSc student at the University of Porto.">
+<meta property="og:title" content="Diogo Valverde">
+<meta property="og:description" content="Network security and intrusion detection. MSc student at the University of Porto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valverde34.github.io/">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0a;--row:rgba(20,20,20,.88);--row2:rgba(30,18,18,.92);--line:#262626;--ink:#f2f2f2;--muted:#9a9a9a;--dim:#6b6b6b;--red:#8b1a1a;--red2:#c24141;--redline:#5a1414}
+:root{color-scheme:dark;--bg:#0a0a0a;--row:rgba(20,20,20,.88);--row2:rgba(30,18,18,.92);--line:#262626;--line2:#333;--ink:#f2f2f2;--soft:#cfcfcf;--muted:#9a9a9a;--dim:#6b6b6b;--red:#8b1a1a;--red2:#c24141;--red3:#e07a7a;--redline:#5a1414;--ok:#4ade80;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -19,62 +24,181 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
 h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
 p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.mono{font-family:var(--mono)}
 
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 15% 0%,rgba(139,26,26,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 90% 100%,rgba(90,20,60,.10),transparent 70%)}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--red2));z-index:10}
+
 .page{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);max-width:1440px;margin:0 auto;padding:0 clamp(16px,5vw,80px)}
-header{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,9vh,96px) 0 48px}
+
+/* header */
+header{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(48px,8vh,88px) 0 40px}
 h1{font-size:clamp(48px,6vw,84px);line-height:1;min-height:2em}
 .caret{display:inline-block;width:3px;height:.85em;margin-left:6px;background:var(--red2);vertical-align:-.05em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .role{color:var(--red2);font-size:18px;margin-top:14px}
-.about{color:#cfcfcf;max-width:44ch;margin-top:24px}
-.toc{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:4px}
-.toc a{display:inline-flex;align-items:center;gap:12px;padding:6px 0;color:var(--dim);font-size:15px}
+.about{color:var(--soft);max-width:44ch;margin-top:20px}
+.where{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;color:var(--dim);font-size:14px}
+.where span{display:inline-flex;align-items:center;gap:6px}
+.where svg{width:14px;height:14px;stroke:var(--dim);fill:none;stroke-width:2}
+.toc{margin:36px 0 0;display:grid;gap:2px}
+.toc a{display:inline-flex;align-items:center;gap:12px;padding:5px 0;color:var(--dim);font-size:15px}
 .toc a::before{content:"";width:28px;height:1px;background:var(--line);transition:width .2s,background .2s}
+.toc a span{font-family:var(--mono);font-size:12px;color:var(--dim);opacity:.7}
 .toc a:hover{color:var(--ink)}
 .toc a:hover::before{width:56px;background:var(--red2)}
 .toc a.on{color:var(--ink);font-weight:500}
 .toc a.on::before{width:64px;background:var(--red2);height:2px}
 .links{display:flex;flex-wrap:wrap;gap:10px}
-.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--row);font-size:15px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--row);font-size:15px;transition:border-color .2s,background .2s}
 .links a:hover{border-color:var(--red);background:var(--row2)}
 .links a.ico{width:40px;padding:0;justify-content:center}
-.links a.ico svg{width:18px;height:18px;fill:var(--ink)}
+.links a.ico svg{width:18px;height:18px;fill:var(--ink);transition:fill .2s}
 .links a.ico:hover svg{fill:var(--red2)}
 .links a.cv{background:var(--red);border-color:var(--red);color:#fff}
 .links a.cv:hover{background:#a52020;border-color:#a52020}
-@keyframes in{from{opacity:0;filter:blur(10px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+.links a.cv svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
 
-.content{padding:clamp(56px,9vh,96px) 0 64px}
-section{margin-bottom:72px;scroll-margin-top:40px}
-h2{display:flex;align-items:center;gap:14px;font-size:26px;margin-bottom:20px}
+/* content */
+.content{padding:clamp(48px,8vh,88px) 0 64px}
+section{margin-bottom:88px;scroll-margin-top:40px}
+h2{display:flex;align-items:center;gap:14px;font-size:26px;margin-bottom:24px}
+h2 .n{font-family:var(--mono);font-size:13px;font-weight:400;color:var(--red2);letter-spacing:0}
 h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--redline),transparent)}
+.sub{color:var(--muted);font-size:15px;margin:-12px 0 20px}
 
-.list{display:grid;gap:12px;list-style:none;margin:0;padding:0}
-.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;backdrop-filter:blur(2px);background:var(--row);border:1px solid var(--line);border-radius:16px;transition:border-color .25s,background .25s,transform .25s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(194,65,65,.10),transparent 45%)}
+.card:hover::before{opacity:1}
+a.card:hover,.card.lift:hover{border-color:var(--red);background:var(--row2)}
+
+/* now */
+.now{padding:22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:88px}
+.now div{display:flex;flex-direction:column;gap:4px}
+.now .k{font-family:var(--mono);font-size:12px;color:var(--red2);text-transform:uppercase;letter-spacing:.08em}
+.now .v{font-size:15px;color:var(--soft);line-height:1.45}
+
+/* experience */
+.exp{display:grid;gap:12px}
+.job{padding:20px 22px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.job h3,.item h3{font-size:18px;line-height:1.3}
+.org{color:var(--muted);font-size:15px;margin-top:2px}
+.side{flex:none;color:var(--red2);font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px}
+.bul{margin-top:12px;display:grid;gap:8px}
+.bul li{position:relative;padding-left:18px;color:var(--soft);font-size:15px;line-height:1.5}
+.bul li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:1px;background:var(--red2)}
+.stack{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:2px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--soft)}
+.stack span+span::before{content:"+";color:var(--red2);margin:0 9px}
+.stack b{font-weight:400;color:var(--dim);margin-right:14px}
+.spec{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:18px 0 0;font-size:14px}
+.spec dt{font-family:var(--mono);font-size:12px;color:var(--red2);text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+.spec dd{margin:0;color:var(--soft)}
+.course{margin-top:12px;font-size:14px;color:var(--muted)}
+.course b{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--red2);text-transform:uppercase;letter-spacing:.08em;margin-right:10px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini .card{padding:14px 18px}
+.mini h3{font-family:'Inter',sans-serif;font-size:15px;font-weight:500}
+.mini p{color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
+
+/* featured */
+.feat{padding:24px;margin-bottom:16px;overflow:hidden}
+.feat .lbl{font-family:var(--mono);font-size:12px;color:var(--red2);text-transform:uppercase;letter-spacing:.08em}
+.feat>.top{margin-bottom:8px}
+.feat h3{font-size:22px;line-height:1.25}
+.feat .lead{color:var(--soft);margin-top:10px;font-size:15px;max-width:62ch}
+.viz{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.35);padding:14px}
+.viz svg{display:block;width:100%;height:auto}
+.vizbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.meter{display:flex;align-items:center;gap:8px}
+.meter i{display:block;width:90px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.meter i b{display:block;height:100%;width:50%;background:var(--red2);transition:width .8s ease}
+.meter.ok i b{background:var(--ok)}
+.legend{display:flex;gap:14px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend svg{width:10px;height:10px}
+.cap{font-size:12px;color:var(--dim);margin-top:8px}
+.gnode{transition:opacity .6s,stroke-dasharray .6s}
+.gedge{transition:opacity .6s}
+
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 6px 0}
+.stage .ic{position:relative;z-index:1;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#141414;border:1px solid var(--line2)}
+.stage:first-child .ic{border-color:var(--red);background:#1c0f0f}
+.stage .ic svg{width:22px;height:22px;stroke:var(--soft);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stage:first-child .ic svg{stroke:var(--red3)}
+.stage b{font-size:13px;font-weight:500}
+.stage small{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.4}
+.stage:not(:last-child)::after{content:"";position:absolute;top:29px;left:calc(50% + 30px);right:calc(-50% + 30px);height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 4px,transparent 4px 8px)}
+.pkt{position:absolute;top:26px;width:7px;height:7px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2);opacity:0;animation:pkt 4.5s linear infinite}
+.pkt:nth-of-type(2){animation-delay:1.5s}
+.pkt:nth-of-type(3){animation-delay:3s}
+@keyframes pkt{0%{left:12.5%;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:87.5%;opacity:0}}
+.featlinks{display:flex;gap:16px;margin-top:18px;font-size:14px}
+.featlinks a{display:inline-flex;align-items:center;gap:6px;color:var(--red2);border-bottom:1px solid transparent}
+.featlinks a:hover{border-color:var(--red2)}
+.featlinks svg,.item .side svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}
+.featlinks a:hover svg,a.item:hover .side svg{transform:translate(2px,-2px)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 16px}
+.filters button{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--ink);border-color:var(--line2)}
+.filters button[aria-pressed=true]{color:#fff;background:var(--red);border-color:var(--red)}
+.filters button span{font-family:var(--mono);font-size:11px;opacity:.7;margin-left:4px}
+.list{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .list>li{display:grid}
-.item{backdrop-filter:blur(2px);display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px;background:var(--row);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,background .2s}
-a.item:hover{background:var(--row2);border-color:var(--red)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.item h3{font-size:18px;line-height:1.3}
+.list>li[hidden]{display:none}
+.item{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px}
 .item p{color:var(--muted);font-size:15px;line-height:1.5}
-.item .tags{color:var(--dim);font-size:14px;margin-top:auto;padding-top:4px}
-.side{flex:none;color:var(--red2);font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.item svg{width:16px;height:16px;stroke:var(--red2);fill:none;stroke-width:2;transition:transform .2s}
-a.item:hover svg{transform:translate(2px,-2px)}
+.item p.stack{font-size:12.5px;color:var(--soft)}
+.item .stack{margin-top:auto}
+.item p+.stack{margin-top:auto}
+.item .side svg{stroke:var(--red2)}
 
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
-.skills div{padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--row)}
-.skills div:last-child{grid-column:1/-1}
-.skills dt{color:var(--red2);font-size:14px;margin-bottom:4px}
-.skills dd{margin:0;color:#cfcfcf;font-size:15px}
+/* education */
+.edu{padding:20px 22px}
+.edu+.edu{margin-top:12px}
 
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skill{padding:18px 20px}
+.skill h3{display:flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;font-size:15px;font-weight:500}
+.skill h3 svg{width:18px;height:18px;stroke:var(--red2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:15px;color:var(--muted)}
+.sk button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid var(--redline);transition:color .2s,border-color .2s}
+.sk button sup{font-family:var(--mono);font-size:10px;color:var(--red2);margin-left:2px}
+.sk button:hover,.sk button.on{color:var(--red3);border-color:var(--red2)}
+.used{margin-top:14px;min-height:2.9em;font-size:13px;line-height:1.45;color:var(--dim)}
+.used em{font-style:normal;color:var(--soft)}
+.certs{display:grid;gap:10px;margin-top:12px}
+.cert{display:flex;align-items:center;gap:14px;padding:14px 18px}
+.badge{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#1c0f0f;border:1px solid var(--redline)}
+.badge svg{width:18px;height:18px;stroke:var(--red3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cert div{flex:1}
+.cert b{display:block;font-weight:500;font-size:15px}
+.cert small{color:var(--dim);font-size:13px}
+.pill{flex:none;font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.pill.wip{border-color:var(--redline);color:var(--red3)}
+
+/* contact */
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .mail{font-family:'Fraunces',Georgia,serif;font-size:clamp(17px,1.8vw,23px);overflow-wrap:anywhere;border-bottom:1px solid var(--red)}
 .mail:hover{color:var(--red2)}
+.copy{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.copy:hover{color:var(--ink);border-color:var(--line2)}
+.copy svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.copy.done{color:var(--ok);border-color:rgba(74,222,128,.4)}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 
-@media (max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){.list,.mini{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media (max-width:560px){.spec{grid-template-columns:minmax(0,1fr);gap:2px}.spec dd{margin-bottom:8px}}
 @media (max-width:860px){
   .page{grid-template-columns:minmax(0,1fr);gap:0}
   header{position:static;height:auto;padding-bottom:0}
@@ -82,60 +206,178 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   .links{margin-top:28px}
   .content{padding-top:56px}
 }
-@media (max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.caret{display:none}*{transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:560px){
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .stage:nth-child(2)::after{display:none}
+  .pkt{display:none}
+  .feat{padding:18px}
+  .vizbar .legend{display:none}
+  .used{min-height:0}.used:empty{display:none}
+}
+@media (prefers-reduced-motion:reduce){.caret,.pkt{display:none}*{transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="progress" id="prog" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="page">
   <header>
     <div>
       <h1 aria-label="Diogo Valverde"><span id="tw" aria-hidden="true">Diogo Valverde</span><span class="caret" aria-hidden="true"></span></h1>
-      <p class="role">Network security and telecommunications</p>
-      <p class="about">Master's student in Network and Information Systems Engineering at the University of Porto. I'm interested in how systems communicate, and in keeping that communication fast, reliable and secure.</p>
-      <ul class="toc">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <p class="role">Network security and intrusion detection</p>
+      <p class="about">Master's student in Network and Information Systems Engineering at the University of Porto. I build things that watch networks: honeypots, IDS pipelines and graph-based detectors, and I care about keeping communication fast, reliable and secure.</p>
+      <div class="where">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Porto, Portugal</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>FCUP, University of Porto</span>
+      </div>
+      <nav aria-label="Sections">
+        <ul class="toc">
+          <li><a href="#experience"><span>01</span>Experience</a></li>
+          <li><a href="#projects"><span>02</span>Projects</a></li>
+          <li><a href="#education"><span>03</span>Education</a></li>
+          <li><a href="#skills"><span>04</span>Skills</a></li>
+          <li><a href="#contact"><span>05</span>Contact</a></li>
+        </ul>
+      </nav>
     </div>
     <nav class="links" aria-label="Links">
       <a class="ico" href="https://github.com/Valverde34" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
       <a class="ico" href="https://www.linkedin.com/in/diogo-valverde/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-      <a class="cv" href="DiogoValverde_Resume.pdf" download="DiogoValverde_Resume.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="ico" href="mailto:diogo.valverde34@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5 7.8 6.2L19.8 6H4.2zM20 7.6l-7.4 5.9a1 1 0 0 1-1.2 0L4 7.6V18h16V7.6z"/></svg></a>
+      <a class="cv" href="DiogoValverde_Resume.pdf" download="DiogoValverde_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Download CV</a>
     </nav>
   </header>
 
   <main class="content">
-    <section id="projects">
-      <h2>Projects</h2>
-      <ul class="list grid2" id="plist"></ul>
+    <div class="card now rv" aria-label="Right now">
+      <div><span class="k">Researching</span><span class="v">Intrusion detection when audit logs are incomplete (MSc thesis)</span></div>
+      <div><span class="k">Studying for</span><span class="v">Microsoft SC-200 Security Operations Analyst</span></div>
+    </div>
+
+    <section id="experience">
+      <h2><span class="n">01</span>Experience</h2>
+      <div class="exp">
+        <div class="rv">
+          <article class="card job lift">
+            <div class="top"><h3>Undergraduate Research Project</h3><span class="side">Sep 2024 to Jun 2025</span></div>
+            <p class="org">Instituto de Telecomunicações (ITAv), University of Aveiro</p>
+            <ul class="bul">
+              <li>Built an Android Automotive app that takes live data from roadside units (radars, weather stations) on the A25 motorway over MQTT and ETSI C-ITS messages (CPM, DENM).</li>
+              <li>Wrote a FastAPI backend that streams vehicle positions over WebSocket at up to 30 Hz to six detection modules: accidents, congestion, overtaking, merging, speeding and weather. Alerts go out through Firebase.</li>
+              <li>Built a simulator that replays CPM traffic into the MQTT broker so scenarios can be tested repeatably.</li>
+            </ul>
+            <p class="stack"><b>stack</b><span>Android Automotive</span><span>FastAPI</span><span>MQTT</span><span>WebSocket</span><span>ETSI C-ITS</span><span>Firebase</span></p>
+          </article>
+        </div>
+        <div class="rv">
+          <div class="mini">
+            <div class="card"><h3>Peer Mentor</h3><p>University of Aveiro, 2024 to 2025. Helped first-year students settle in, academically and socially.</p></div>
+            <div class="card"><h3>Volunteer</h3><p>Web Summit, Nov 2026. Beach cleanups with SASUP, 2025.</p></div>
+            <div class="card"><h3>Lifeguard</h3><p>ISN certified, summer 2024.</p></div>
+            <div class="card"><h3>Waiter</h3><p>Summer 2023.</p></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      <ul class="list grid2">
-        <li><div class="item"><div class="top"><h3>MSc Network and Information Systems Engineering</h3><span class="side">2025 to 2027</span></div><p>University of Porto</p></div></li>
-        <li><div class="item"><div class="top"><h3>BSc Computer and Informatics Engineering</h3><span class="side">2022 to 2025</span></div><p>University of Aveiro</p></div></li>
+    <section id="projects">
+      <h2><span class="n">02</span>Projects</h2>
+
+      <article class="card feat rv">
+        <div class="top"><p class="lbl">Master's thesis</p><span class="side">Sep 2026 to now</span></div>
+        <h3>Temporal Trust Graphs for Intrusion Detection under Partial Observability</h3>
+        <p class="lead">Provenance-based APT detectors assume they see every event. In practice, logs go missing, arrive late or only cover one host. I'm measuring how MAGIC, FLASH and ThreaTrace degrade when that happens, and proposing a temporal trust score over graph snapshots that holds up better.</p>
+        <div class="viz">
+          <svg id="graph" viewBox="0 0 560 210" role="img" aria-label="Illustration of a provenance graph where some events go unobserved"></svg>
+          <div class="vizbar">
+            <div class="legend" aria-hidden="true">
+              <span><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="none" stroke="#9a9a9a" stroke-width="1.5"/></svg>process</span>
+              <span><svg viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="#9a9a9a" stroke-width="1.5"/></svg>file</span>
+              <span><svg viewBox="0 0 10 10"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="none" stroke="#9a9a9a" stroke-width="1.5"/></svg>socket</span>
+              <span><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#c24141"/></svg>attack path</span>
+            </div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap">
+              <span class="meter ok">observed <i><b id="mObs"></b></i><span id="vObs">100%</span></span>
+              <span class="meter">trust <i><b id="mTr"></b></i><span id="vTr">1.00</span></span>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Illustration only: events randomly drop out of view, and the score falls with them.</p>
+        <dl class="spec"><dt>Datasets</dt><dd>DARPA OpTC, DARPA TC Engagement 3</dd><dt>Baselines</dt><dd>MAGIC, FLASH, ThreaTrace</dd><dt>Approach</dt><dd>Controlled observability loss (missing nodes and edges, delayed events, host-local views), then a temporal trust score over graph snapshots</dd></dl>
+      </article>
+
+      <article class="card feat rv">
+        <div class="top"><p class="lbl">Featured project</p><span class="side">2025</span></div>
+        <h3>HoneyNet IDS: honeypot to Snort rules, automatically</h3>
+        <p class="lead">A Cowrie SSH/Telnet honeypot wired to Snort. A Python parser pulls IoCs (IPs, credentials, commands, URLs) out of every captured session, rates severity and writes Snort rules on its own. It also runs an HTTP honeypot for path traversal, SQLi and admin-panel probes, and detects port scans with sfportscan.</p>
+        <div class="viz">
+          <div class="pipe" aria-label="Pipeline: attacker, honeypot, parser, outputs">
+            <span class="pkt" aria-hidden="true"></span><span class="pkt" aria-hidden="true"></span><span class="pkt" aria-hidden="true"></span>
+            <div class="stage"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m7 9 3 2-3 2M12 13h4M8 21h8"/></svg></span><b>Attacker</b><small>Hydra, nmap<br>Parrot OS VM</small></div>
+            <div class="stage"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4z"/><path d="M9 12h6M12 9v6"/></svg></span><b>Honeypots</b><small>Cowrie SSH/Telnet<br>HTTP decoy</small></div>
+            <div class="stage"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/><path d="m20.5 18.5 2 2"/></svg></span><b>IoC parser</b><small>Python, SQLite<br>severity scoring</small></div>
+            <div class="stage"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg></span><b>Outputs</b><small>Snort rules, STIX 2.1<br>Streamlit dashboard</small></div>
+          </div>
+        </div>
+        <div class="featlinks"><a href="https://github.com/Valverde34/SR_Proj">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All<span></span></button>
+        <button type="button" data-f="sec" aria-pressed="false">Security<span></span></button>
+        <button type="button" data-f="net" aria-pressed="false">Networks and cloud<span></span></button>
+        <button type="button" data-f="data" aria-pressed="false">Data and ML<span></span></button>
+      </div>
+      <ul class="list" id="plist">
+        <li data-c="sec"><a class="card item" href="https://github.com/Valverde34/sahc-pki-javacard"><div class="top"><h3>JavaCard PKI smartcard</h3><span class="side">2026<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><p>JavaCard applet for PDF signing, SSH, mutual TLS and PAM login, benchmarked against the Portuguese Citizen Card.</p><p class="stack"><span>Java</span><span>JavaCard</span><span>OpenSC</span><span>PKCS#11</span></p></a></li>
+        <li data-c="net"><a class="card item" href="https://github.com/Valverde34/Telemetry_Cloud_Proj"><div class="top"><h3>Telemetry Cloud</h3><span class="side">2026<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><p>Containerised IoT telemetry pipeline with TLS-only MQTT, CI/CD and deployment on Azure.</p><p class="stack"><span>Docker</span><span>Terraform</span><span>Azure</span><span>PostgreSQL</span></p></a></li>
+        <li data-c="sec net"><a class="card item" href="https://github.com/Valverde34/Public_Ledger_Auctions"><div class="top"><h3>Public ledger auctions</h3><span class="side">2026<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><p>P2P auction system on a public blockchain, with a Kademlia DHT, PoW/PoR consensus, TLS and ECDSA.</p><p class="stack"><span>Java</span><span>Kademlia</span><span>Docker</span></p></a></li>
+        <li data-c="data"><a class="card item" href="https://github.com/Valverde34/VC_proj"><div class="top"><h3>Exercise rep counter</h3><span class="side">2026<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><p>Real-time pose estimation that counts reps and flags bad form.</p><p class="stack"><span>Python</span><span>Computer vision</span></p></a></li>
+        <li data-c="data"><a class="card item" href="https://github.com/Valverde34/CR_Proj"><div class="top"><h3>S&amp;P 500 correlation network</h3><span class="side">2026<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><p>Network science study of stock correlations, communities and sectors.</p><p class="stack"><span>Python</span><span>NetworkX</span><span>Gephi</span></p></a></li>
+        <li data-c="data"><a class="card item" href="https://github.com/Valverde34/FDS_Proj"><div class="top"><h3>Pediatric cardiac disease prediction</h3><span class="side">2025<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><p>Machine learning pipeline on a real clinical dataset.</p><p class="stack"><span>Python</span><span>scikit-learn</span></p></a></li>
+        <li data-c="data"><a class="card item" href="https://github.com/Valverde34/MPEI_Project"><div class="top"><h3>Fake news detection</h3><span class="side">2024<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><p>Text classifier built on Naive Bayes, Bloom filters and MinHash.</p><p class="stack"><span>MATLAB</span><span>Probabilistic DS</span></p></a></li>
       </ul>
     </section>
 
+    <section id="education">
+      <h2><span class="n">03</span>Education</h2>
+      <article class="card edu lift rv">
+        <div class="top"><h3>MSc Network and Information Systems Engineering</h3><span class="side">2025 to 2027</span></div>
+        <p class="org">Faculty of Sciences, University of Porto (FCUP)</p>
+        <p class="course"><b>Coursework</b>Network Security, Network Administration, Systems and Data Security, Systems Administration</p>
+      </article>
+      <article class="card edu lift rv">
+        <div class="top"><h3>BSc Computer and Informatics Engineering</h3><span class="side">2022 to 2025</span></div>
+        <p class="org">University of Aveiro</p>
+        <p class="course"><b>Coursework</b>Networks and Security, Computer Architecture, Software Engineering, Information Systems</p>
+      </article>
+    </section>
+
     <section id="skills">
-      <h2>Skills</h2>
-      <dl class="skills">
-        <div><dt>Networking</dt><dd>TCP/IP, routing and switching, VLANs, DNS, DHCP, Wireshark, MQTT</dd></div>
-        <div><dt>Security</dt><dd>Firewalls, VPNs, PKI, OpenSSL, IDS/IPS, log analysis</dd></div>
-        <div><dt>Systems and cloud</dt><dd>Linux, Bash, Docker, Git, GCP, Azure</dd></div>
-        <div><dt>Programming</dt><dd>Python, C, C++, Java, Kotlin, SQL, MATLAB</dd></div>
-        <div><dt>Languages</dt><dd>Portuguese (native), English (C2)</dd></div>
-      </dl>
+      <h2><span class="n">04</span>Skills</h2>
+      <p class="sub">Numbers show how many projects on this page use a skill. Hover or tap one to see which.</p>
+      <div class="skills">
+        <div class="card skill rv"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 5.5M12 11.5l5.5 5.5"/></svg>Networking</h3><div class="sk"><span>TCP/IP</span><span>Routing and switching</span><span>VLANs</span><span>NAT</span><span>DNS</span><span>DHCP</span><span>Wireshark</span><button type="button" data-u="ITAv research, Telemetry Cloud">MQTT<sup>2</sup></button><button type="button" data-u="ITAv research">WebSocket<sup>1</sup></button></div><p class="used" aria-live="polite"></p></div>
+        <div class="card skill rv"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4z"/><path d="m9 12 2 2 4-4"/></svg>Security</h3><div class="sk"><span>Firewalls</span><span>VPNs</span><button type="button" data-u="JavaCard PKI smartcard">PKI<sup>1</sup></button><span>OpenSSL</span><button type="button" data-u="HoneyNet IDS, MSc thesis">IDS/IPS<sup>2</sup></button><button type="button" data-u="HoneyNet IDS">Snort<sup>1</sup></button><button type="button" data-u="HoneyNet IDS">Honeypots<sup>1</sup></button><button type="button" data-u="MSc thesis, HoneyNet IDS">Threat detection<sup>2</sup></button><button type="button" data-u="MSc thesis, HoneyNet IDS">Log analysis<sup>2</sup></button></div><p class="used" aria-live="polite"></p></div>
+        <div class="card skill rv"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Systems and cloud</h3><div class="sk"><span>Linux</span><span>Bash</span><button type="button" data-u="Telemetry Cloud, Public ledger auctions">Docker<sup>2</sup></button><button type="button" data-u="Telemetry Cloud">Terraform<sup>1</sup></button><span>Git</span><button type="button" data-u="Telemetry Cloud">Azure<sup>1</sup></button><span>Google Cloud</span></div><p class="used" aria-live="polite"></p></div>
+        <div class="card skill rv"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>Programming</h3><div class="sk"><button type="button" data-u="MSc thesis, HoneyNet IDS, Rep counter, S&amp;P 500 network, Cardiac prediction">Python<sup>5</sup></button><span>C</span><span>C++</span><button type="button" data-u="JavaCard PKI smartcard, Public ledger auctions">Java<sup>2</sup></button><span>Kotlin</span><button type="button" data-u="Telemetry Cloud, HoneyNet IDS">SQL<sup>2</sup></button><button type="button" data-u="Fake news detection">MATLAB<sup>1</sup></button></div><p class="used" aria-live="polite"></p></div>
+      </div>
+      <div class="certs">
+        <div class="card cert rv"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><div><b>Microsoft SC-200: Security Operations Analyst</b><small>Microsoft Sentinel, Defender XDR, KQL</small></div><span class="pill wip">in progress</span></div>
+        <div class="card cert rv"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><div><b>IBM Cybersecurity Fundamentals</b><small>IBM</small></div><span class="pill">done</span></div>
+        <div class="card cert rv"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><div><b>Machine Learning</b><small>Kaggle</small></div><span class="pill">done</span></div>
+        <div class="card cert rv"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><div><b>Languages</b><small>Portuguese (native), English C2 (EF SET 83/100)</small></div></div>
+      </div>
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
-      <a class="mail" href="mailto:diogo.valverde34@gmail.com">diogo.valverde34@gmail.com</a>
+      <h2><span class="n">05</span>Contact</h2>
+      <div class="mailrow rv">
+        <a class="mail" href="mailto:diogo.valverde34@gmail.com">diogo.valverde34@gmail.com</a>
+        <button type="button" class="copy" id="copy" data-v="diogo.valverde34@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg><span>Copy</span></button>
+      </div>
     </section>
 
     <footer>© 2026 Diogo Valverde</footer>
@@ -144,40 +386,108 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
 
 <script>
 {
-const P=[
-  ['Temporal Trust Graphs for Intrusion Detection','Master\'s thesis: how APT detectors cope when audit logs are incomplete.','Provenance graphs, DARPA OpTC','Ongoing'],
-  ['Real-time road alerts for the A25','Bachelor\'s project: Android Automotive app fed by roadside radars and weather stations.','Android, FastAPI, MQTT, Firebase','2025'],
-  ['Telemetry Cloud','Containerised IoT telemetry pipeline with TLS-only MQTT, CI/CD and Azure deployment.','Docker, Terraform, Azure, PostgreSQL','2026','Telemetry_Cloud_Proj'],
-  ['HoneyNet IDS','Cowrie honeypot that turns captured attacks into Snort rules automatically.','Python, Snort, Cowrie, Streamlit','2025','SR_Proj'],
-  ['JavaCard PKI smartcard','JavaCard applet for PDF signing, SSH, mutual TLS and PAM login, benchmarked against the Portuguese Citizen Card.','Java, JavaCard, OpenSC, PKCS#11','2026','sahc-pki-javacard'],
-  ['Public ledger auctions','P2P auction system on a public blockchain, with a Kademlia DHT, PoW/PoR consensus, TLS and ECDSA.','Java, Docker','2026','Public_Ledger_Auctions'],
-  ['Exercise rep counter','Real-time pose estimation that counts reps and flags bad form.','Python, computer vision','2026','VC_proj'],
-  ['S&P 500 correlation network','Network science study of stock correlations, communities and sectors.','Python, NetworkX, Gephi','2026','CR_Proj'],
-  ['Pediatric cardiac disease prediction','Machine learning pipeline on a real clinical dataset.','Python, scikit-learn','2025','FDS_Proj'],
-  ['Fake news detection','Text classifier built on Naive Bayes, Bloom filters and MinHash.','MATLAB','2024','MPEI_Project']
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* project filters */
+const items=[...document.querySelectorAll('#plist>li')];
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>{
+  const f=b.dataset.f;
+  b.querySelector('span').textContent=f==='all'?items.length:items.filter(li=>li.dataset.c.split(' ').includes(f)).length;
+  b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    items.forEach(li=>li.hidden=f!=='all'&&!li.dataset.c.split(' ').includes(f));
+  });
+});
+
+/* skills: where each one was used */
+document.querySelectorAll('.skill').forEach(card=>{
+  const out=card.querySelector('.used'),bs=[...card.querySelectorAll('.sk button')];
+  const idle='';
+  const show=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));out.innerHTML=b?'Used in <em>'+b.dataset.u+'</em>':idle};
+  bs.forEach(b=>{b.addEventListener('mouseenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('click',()=>show(b))});
+  card.addEventListener('mouseleave',()=>{if(!card.contains(document.activeElement))show(null)});
+});
+
+/* card spotlight */
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.card');
+  if(!c)return;
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
+},{passive:true});
+
+/* scroll reveal */
+const rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!still){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(el=>io.observe(el));
+}else rv.forEach(el=>el.classList.add('in'));
+
+/* copy email */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(cp.dataset.v);cp.classList.add('done');cp.lastChild.textContent='Copied'}
+  catch{location.href='mailto:'+cp.dataset.v;return}
+  setTimeout(()=>{cp.classList.remove('done');cp.lastChild.textContent='Copy'},1800);
+});
+
+/* provenance graph illustration */
+const svg=document.getElementById('graph'),NS='http://www.w3.org/2000/svg';
+// type: p=process f=file s=socket, a=on attack path
+const N=[
+  [40,105,'s',1,'ext:443'],[130,50,'p',0,'sshd'],[130,160,'p',1,'firefox'],[230,30,'f',0,'/etc/passwd'],
+  [230,105,'p',1,'bash'],[230,180,'f',0,'cache'],[330,60,'p',1,'curl'],[330,150,'f',1,'/tmp/x.sh'],
+  [430,40,'s',1,'c2:8080'],[430,110,'p',1,'python'],[430,185,'f',0,'.bashrc'],[520,105,'f',1,'secrets.db']
 ];
-const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-document.getElementById('plist').innerHTML=P.map(([t,d,tags,y,repo])=>{
-  const inner=`<div class="top"><h3>${t}</h3><span class="side">${y}${repo?arrow:''}</span></div><p>${d}</p><p class="tags">${tags}</p>`;
-  return `<li>${repo?`<a class="item" href="https://github.com/Valverde34/${repo}">${inner}</a>`:`<div class="item">${inner}</div>`}</li>`;
-}).join('');
+const E=[[0,2,1],[1,3,0],[1,4,0],[2,4,1],[2,5,0],[4,6,1],[4,7,1],[6,8,1],[7,9,1],[6,9,0],[9,11,1],[9,10,0],[4,3,0],[8,9,1]];
+const el=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n};
+const gE=el('g',{}),gN=el('g',{});svg.append(gE,gN);
+const eEls=E.map(([a,b,atk])=>{const l=el('line',{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],stroke:atk?'#8b1a1a':'#333','stroke-width':atk?1.8:1.2,class:'gedge'});gE.append(l);return l});
+const nEls=N.map(([x,y,t,atk,lab])=>{
+  const g=el('g',{class:'gnode'}),col=atk?'#c24141':'#6b6b6b',fill=atk?'#1c0f0f':'#121212';
+  const sh=t==='p'?el('circle',{cx:x,cy:y,r:9}):t==='f'?el('rect',{x:x-8,y:y-8,width:16,height:16,rx:2}):el('path',{d:`M${x} ${y-10}L${x+10} ${y}L${x} ${y+10}L${x-10} ${y}Z`});
+  sh.setAttribute('fill',fill);sh.setAttribute('stroke',col);sh.setAttribute('stroke-width',1.6);
+  const tx=el('text',{x,y:y+(y>170?-15:22),'text-anchor':'middle','font-size':11,'font-family':'JetBrains Mono,monospace',fill:'#8a8a8a'});tx.textContent=lab;
+  g.append(sh,tx);gN.append(g);return {g,sh};
+});
+const mObs=document.getElementById('mObs'),vObs=document.getElementById('vObs'),mTr=document.getElementById('mTr'),vTr=document.getElementById('vTr');
+let trust=1;
+const step=()=>{
+  const lost=Math.random()<.2?0:Math.round(Math.random()*5);
+  const hidden=new Set();while(hidden.size<lost)hidden.add(Math.floor(Math.random()*N.length));
+  nEls.forEach(({g,sh},i)=>{const h=hidden.has(i);g.style.opacity=h?.18:1;sh.setAttribute('stroke-dasharray',h?'3 3':'none')});
+  let seen=0,atkSeen=0,atk=0;
+  eEls.forEach((l,i)=>{const [a,b,k]=E[i],ok=!hidden.has(a)&&!hidden.has(b);l.style.opacity=ok?1:.12;seen+=ok;if(k){atk++;atkSeen+=ok}});
+  const obs=seen/E.length;
+  trust=trust*.4+(.35+.65*atkSeen/atk)*.6;
+  mObs.style.width=obs*100+'%';vObs.textContent=Math.round(obs*100)+'%';
+  mTr.style.width=trust*100+'%';vTr.textContent=trust.toFixed(2);
+};
+step();
+if(!still){
+  let tm=null;
+  new IntersectionObserver(([en])=>{if(en.isIntersecting&&!tm)tm=setInterval(step,2200);else if(!en.isIntersecting){clearInterval(tm);tm=null}}).observe(svg);
+}
+
 /* starfield */
 const cv=document.getElementById('sky'),cx=cv.getContext('2d');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let stars=[],W=0,H=0,dpr=1,shoot=null,next=performance.now()+4000;
 const build=()=>{
   dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   const n=Math.round(W*H/1700);
-  stars=Array.from({length:n},()=>{const big=Math.random()<.06;return{x:Math.random()*W,y:Math.random()*H,r:big?1+Math.random()*.9:.3+Math.random()*.7,a:.25+Math.random()*.6,p:Math.random()*6.28,s:.4+Math.random()*1.6,red:Math.random()<.08}});
+  stars=Array.from({length:n},()=>{const big=Math.random()<.06;return{x:Math.random()*W,y:Math.random()*H,r:big?1+Math.random()*.9:.3+Math.random()*.7,a:.25+Math.random()*.6,p:Math.random()*6.28,s:.4+Math.random()*1.6,red:Math.random()<.08,d:.2+Math.random()*.8}});
 };
+let sy=0;
 const frame=t=>{
   cx.clearRect(0,0,W,H);
   for(const st of stars){
     const a=still?st.a:st.a*(.55+.45*Math.sin(t/1000*st.s+st.p));
+    const y=((st.y-sy*st.d*.08)%H+H)%H;
     cx.globalAlpha=a;cx.fillStyle=st.red?'#e07a7a':'#ffffff';
-    cx.beginPath();cx.arc(st.x,st.y,st.r,0,6.283);cx.fill();
-    if(st.r>1.3){cx.globalAlpha=a*.15;cx.beginPath();cx.arc(st.x,st.y,st.r*3,0,6.283);cx.fill()}
+    cx.beginPath();cx.arc(st.x,y,st.r,0,6.283);cx.fill();
+    if(st.r>1.3){cx.globalAlpha=a*.15;cx.beginPath();cx.arc(st.x,y,st.r*3,0,6.283);cx.fill()}
   }
   if(!still){
     if(!shoot&&t>next){shoot={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0};next=t+6000+Math.random()*9000}
@@ -194,9 +504,11 @@ const frame=t=>{
 };
 build();addEventListener('resize',()=>{build();if(still)frame(0)});
 still?frame(0):requestAnimationFrame(frame);
+
+/* typewriter */
 const tw=document.getElementById('tw');
 const words=['Diogo Valverde','Network security','Intrusion detection','Based in Porto'];
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!still){
   let w=0,i=words[0].length,del=true;
   const tick=()=>{
     const word=words[w];
@@ -207,18 +519,24 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   };
   setTimeout(tick,3000);
 }
+
+/* scroll progress, parallax stars, section spy */
+const prog=document.getElementById('prog');
 const links=[...document.querySelectorAll('.toc a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-const spy=()=>{
-  const y=window.innerHeight*0.35;
+const onScroll=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  sy=scrollY;if(still)frame(0);
+  const y=innerHeight*.35;
   let cur=secs[0];
   for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}
-  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));
 };
-window.addEventListener('scroll',spy,{passive:true});
-window.addEventListener('resize',spy);
-spy();
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
 }
 </script>
 </body>
